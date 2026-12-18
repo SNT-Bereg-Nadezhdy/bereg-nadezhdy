@@ -3,8 +3,13 @@
     {
       "id": "charter",
       "title": "Устав и внутренние нормативные документы СНТ",
-      "category": "Устав СНТ",
-      "files": []
+      "category": "Протоколы общих собраний",
+      "files": [
+        {
+          "label": "проверка",
+          "file": "/bereg-nadezhdy/uploads/1-файл.png"
+        }
+      ]
     },
     {
       "id": "minutes",
