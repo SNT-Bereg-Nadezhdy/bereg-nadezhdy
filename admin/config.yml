@@ -1,0 +1,85 @@
+backend:
+  name: github
+  repo: SNT-Bereg-Nadezhdy/bereg-nadezhdy
+  branch: main
+  # OAuth-прокси настраивается отдельно. Не помещайте сюда токены или секреты.
+media_folder: "uploads"
+public_folder: "/bereg-nadezhdy/uploads"
+locale: "ru"
+publish_mode: editorial_workflow
+site_url: "https://snt-bereg-nadezhdy.github.io/bereg-nadezhdy/"
+display_url: "https://snt-bereg-nadezhdy.github.io/bereg-nadezhdy/"
+collections:
+  - name: news
+    label: "Новости и объявления"
+    files:
+      - name: news_data
+        label: "Публикации"
+        file: data/news.json
+        fields:
+          - label: "Публикации"
+            name: items
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - {label: ID, name: id, widget: string, hint: "Уникальный ID на латинице"}
+              - {label: Заголовок, name: title, widget: string}
+              - {label: Дата, name: date, widget: datetime, time_format: false, format: "YYYY-MM-DD"}
+              - label: Категория
+                name: category
+                widget: select
+                options: ["Объявление", "Собрания", "Жизнь СНТ", "Работы на территории", "Важная информация"]
+              - {label: "Краткое описание", name: excerpt, widget: text}
+              - {label: "Полный текст", name: body, widget: markdown, required: false}
+              - {label: Изображение, name: image, widget: image, required: false}
+              - {label: Опубликовано, name: published, widget: boolean, default: true}
+  - name: documents
+    label: Документы
+    files:
+      - name: documents_data
+        label: "Документы СНТ"
+        file: data/documents.json
+        fields:
+          - label: Документы
+            name: items
+            widget: list
+            summary: "{{fields.category}} — {{fields.title}}"
+            fields:
+              - {label: ID, name: id, widget: string}
+              - {label: Название, name: title, widget: string}
+              - label: Категория
+                name: category
+                widget: select
+                options: ["Устав СНТ", "Протоколы общих собраний", "Сметы и финансовые отчёты", "Правоустанавливающие документы", "Внутренние нормативные документы", "Заявления и бланки", "Прочее"]
+              - label: Файлы
+                name: files
+                widget: list
+                fields:
+                  - {label: "Название файла", name: label, widget: string}
+                  - {label: Файл, name: file, widget: file}
+  - name: gallery
+    label: Галерея
+    files:
+      - name: gallery_data
+        label: Фотографии
+        file: data/gallery.json
+        fields:
+          - label: Фотографии
+            name: items
+            widget: list
+            fields:
+              - {label: Название, name: title, widget: string}
+              - {label: Фотография, name: image, widget: image}
+              - {label: Подпись, name: caption, widget: string, required: false}
+              - {label: "Описание для доступности", name: alt, widget: string, required: false}
+  - name: settings
+    label: "Настройки сайта"
+    files:
+      - name: general
+        label: "Контакты и информация"
+        file: data/settings.json
+        fields:
+          - {label: "Название СНТ", name: site_name, widget: string}
+          - {label: Председатель, name: chairman, widget: string}
+          - {label: Телефон, name: phone, widget: string}
+          - {label: "Телефон для отображения", name: phone_display, widget: string}
