@@ -60,23 +60,17 @@ collections:
     label: Галерея
     files:
       - name: gallery_data
-        label: Фотоальбомы
+        label: Фотографии
         file: data/gallery.json
         fields:
-          - label: Альбомы
+          - label: Фотографии
             name: items
             widget: list
             fields:
-              - label: Название альбома
-                name: title
-                widget: string
-              - label: Фотографии
-                name: images
-                widget: image
-                media_library:
-                  allow_multiple: true
-                  config:
-                    multiple: true
+              - {label: Название, name: title, widget: string}
+              - {label: Фотография, name: image, widget: image}
+              - {label: Подпись, name: caption, widget: string, required: false}
+              - {label: "Описание для доступности", name: alt, widget: string, required: false}
   - name: settings
     label: "Настройки сайта"
     files:
