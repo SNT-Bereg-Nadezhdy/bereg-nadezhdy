@@ -56,21 +56,26 @@ collections:
                 fields:
                   - {label: "Название файла", name: label, widget: string}
                   - {label: Файл, name: file, widget: file}
-  - name: gallery
+    - name: gallery
     label: Галерея
     files:
       - name: gallery_data
-        label: Фотографии
+        label: Фотоальбомы
         file: data/gallery.json
         fields:
-          - label: Фотографии
+          - label: Альбомы
             name: items
             widget: list
             fields:
-              - {label: Название, name: title, widget: string}
-              - {label: Фотография, name: image, widget: image}
-              - {label: Подпись, name: caption, widget: string, required: false}
-              - {label: "Описание для доступности", name: alt, widget: string, required: false}
+              - label: Название альбома
+                name: title
+                widget: string
+              - label: Фотографии
+                name: images
+                widget: image
+                media_library:
+                  config:
+                    multiple: true
   - name: settings
     label: "Настройки сайта"
     files:
