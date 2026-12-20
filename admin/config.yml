@@ -56,7 +56,7 @@ collections:
                 fields:
                   - {label: "Название файла", name: label, widget: string}
                   - {label: Файл, name: file, widget: file}
-    - name: gallery
+  - name: gallery
     label: Галерея
     files:
       - name: gallery_data
