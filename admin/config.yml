@@ -74,6 +74,7 @@ collections:
                 name: images
                 widget: image
                 media_library:
+                  allow_multiple: true
                   config:
                     multiple: true
   - name: settings
