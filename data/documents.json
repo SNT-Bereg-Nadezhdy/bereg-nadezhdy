@@ -54,6 +54,17 @@
           "file": "/bereg-nadezhdy/uploads/протокол-№2-общего-собрания.pdf"
         }
       ]
+    },
+    {
+      "id": "zayvlenie",
+      "title": "Заявление на вступление в членство СНТ",
+      "category": "Заявления и бланки",
+      "files": [
+        {
+          "label": "Заявление на вступление в членство СНТ",
+          "file": "/bereg-nadezhdy/uploads/заявление.docx"
+        }
+      ]
     }
   ]
 }
