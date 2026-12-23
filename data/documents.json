@@ -76,6 +76,17 @@
           "file": "/bereg-nadezhdy/uploads/доверенность.doc"
         }
       ]
+    },
+    {
+      "id": "arciv",
+      "title": "Архивная выписка",
+      "category": "Правоустанавливающие документы",
+      "files": [
+        {
+          "file": "/bereg-nadezhdy/uploads/архивная-выписка-о-выделении-земли.pdf",
+          "label": "Архивная выписка"
+        }
+      ]
     }
   ]
 }
